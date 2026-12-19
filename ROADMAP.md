@@ -2,7 +2,7 @@
 
 - [x] 00-01 Proje kurulumu ve veri seti
 - [x] 00-02 Veri temizleme ve ön işleme
-- [ ] 00-03 Keşifsel veri analizi
+- [x] 00-03 Keşifsel veri analizi
 - [ ] 00-04 Feature engineering
 - [ ] 00-05 Referans modeller
 - [ ] 00-06 XGBoost model geliştirme
