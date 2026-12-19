@@ -4,21 +4,21 @@ from __future__ import annotations
 
 import json
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from telecom_churn.data_loader import default_data_path, load_data, sha256
 
-URL = "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+URL = "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
 
 
 def main() -> None:
     target = default_data_path()
     target.parent.mkdir(parents=True, exist_ok=True)
-    urllib.request.urlretrieve(URL, target)  # noqa: S310
+    urllib.request.urlretrieve(URL, target)
     frame = load_data(target)
     metadata = {
         "source": URL,
-        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "retrieved_at_utc": datetime.now(UTC).isoformat(),
         "rows": len(frame),
         "columns": len(frame.columns),
         "sha256": sha256(target),
@@ -32,4 +32,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -37,10 +37,13 @@ def categorical_tests(frame: pd.DataFrame, target: str = "Churn") -> pd.DataFram
             continue
         table = pd.crosstab(frame[column], frame[target])
         chi2, p_value, _, expected = chi2_contingency(table)
-        rows.append({
-            "feature": column, "chi2": chi2, "p_value": p_value,
-            "cramers_v": cramers_v(frame[column], frame[target]),
-            "min_expected_frequency": float(expected.min()),
-        })
+        rows.append(
+            {
+                "feature": column,
+                "chi2": chi2,
+                "p_value": p_value,
+                "cramers_v": cramers_v(frame[column], frame[target]),
+                "min_expected_frequency": float(expected.min()),
+            }
+        )
     return pd.DataFrame(rows).sort_values("cramers_v", ascending=False)
-

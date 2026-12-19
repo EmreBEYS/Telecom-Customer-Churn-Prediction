@@ -9,7 +9,9 @@ import joblib
 import pandas as pd
 
 
-def predict_customer(input_path: Path, model_path: Path, medium: float = 0.35, high: float = 0.65) -> dict:
+def predict_customer(
+    input_path: Path, model_path: Path, medium: float = 0.35, high: float = 0.65
+) -> dict:
     payload = json.loads(input_path.read_text(encoding="utf-8"))
     required = {"customerID", "tenure", "MonthlyCharges", "TotalCharges"}
     missing = required - payload.keys()
@@ -26,4 +28,3 @@ def predict_customer(input_path: Path, model_path: Path, medium: float = 0.35, h
         "Risk Level": risk,
         "Model Version": "0.6.0",
     }
-

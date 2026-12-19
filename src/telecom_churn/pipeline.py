@@ -1,7 +1,5 @@
 """Command-stage orchestration."""
 
-from pathlib import Path
-
 from .config import ROOT
 from .data_loader import load_data
 from .data_validation import assert_valid
@@ -22,20 +20,34 @@ def run_stage(stage: str) -> None:
         return
     if stage == "eda":
         from .visualization import generate_eda_figures
+
         train = splits.x_train.assign(Churn=splits.y_train.map({0: "No", 1: "Yes"}))
         generate_eda_figures(train, ROOT / "reports" / "figures" / "eda")
         return
     if stage == "baseline":
         from .baseline_models import train_baselines
-        train_baselines(splits.x_train, splits.y_train, splits.x_validation, splits.y_validation, ROOT / "models")
+
+        train_baselines(
+            splits.x_train,
+            splits.y_train,
+            splits.x_validation,
+            splits.y_validation,
+            ROOT / "models",
+        )
         return
     if stage == "xgboost":
         from .xgboost_model import run_experiments
-        run_experiments(splits.x_train, splits.y_train, splits.x_validation, splits.y_validation, ROOT / "models")
+
+        run_experiments(
+            splits.x_train,
+            splits.y_train,
+            splits.x_validation,
+            splits.y_validation,
+            ROOT / "models",
+        )
         return
     if stage == "all":
         for item in ["eda", "features", "baseline", "xgboost"]:
             run_stage(item)
         return
     raise ValueError(f"Bilinmeyen stage: {stage}")
-

@@ -27,7 +27,9 @@ def estimators(random_state: int = 42) -> dict[str, object]:
         "dummy": DummyClassifier(strategy="prior"),
         "logistic_regression": LogisticRegression(max_iter=2000, random_state=random_state),
         "decision_tree": DecisionTreeClassifier(max_depth=6, random_state=random_state),
-        "random_forest": RandomForestClassifier(n_estimators=250, n_jobs=4, random_state=random_state),
+        "random_forest": RandomForestClassifier(
+            n_estimators=250, n_jobs=4, random_state=random_state
+        ),
         "gradient_boosting": GradientBoostingClassifier(random_state=random_state),
         "knn": KNeighborsClassifier(n_neighbors=15),
         "gaussian_nb": GaussianNB(),
@@ -38,10 +40,17 @@ def train_baselines(x_train, y_train, x_validation, y_validation, output: Path) 
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    scoring = {"accuracy": "accuracy", "f1": "f1", "roc_auc": "roc_auc", "average_precision": "average_precision"}
+    scoring = {
+        "accuracy": "accuracy",
+        "f1": "f1",
+        "roc_auc": "roc_auc",
+        "average_precision": "average_precision",
+    }
     for name, model in estimators().items():
         scale = name in {"logistic_regression", "knn", "gaussian_nb"}
-        pipeline = Pipeline([("preprocessor", build_preprocessor(x_train, scale)), ("model", clone(model))])
+        pipeline = Pipeline(
+            [("preprocessor", build_preprocessor(x_train, scale)), ("model", clone(model))]
+        )
         started = perf_counter()
         cv_result = cross_validate(pipeline, x_train, y_train, cv=cv, scoring=scoring, n_jobs=1)
         pipeline.fit(x_train, y_train)
@@ -49,7 +58,13 @@ def train_baselines(x_train, y_train, x_validation, y_validation, output: Path) 
         predict_started = perf_counter()
         probability = pipeline.predict_proba(x_validation)[:, 1]
         metrics = classification_metrics(y_validation, probability)
-        metrics.update({"model": name, "training_seconds": training_seconds, "prediction_seconds": perf_counter() - predict_started})
+        metrics.update(
+            {
+                "model": name,
+                "training_seconds": training_seconds,
+                "prediction_seconds": perf_counter() - predict_started,
+            }
+        )
         for metric in scoring:
             metrics[f"cv_{metric}_mean"] = float(cv_result[f"test_{metric}"].mean())
             metrics[f"cv_{metric}_std"] = float(cv_result[f"test_{metric}"].std())
@@ -61,4 +76,3 @@ def train_baselines(x_train, y_train, x_validation, y_validation, output: Path) 
         json.dumps(result.to_dict(orient="records"), indent=2), encoding="utf-8"
     )
     return result
-
