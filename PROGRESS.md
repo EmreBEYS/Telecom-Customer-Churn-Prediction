@@ -1,4 +1,4 @@
 # İlerleme
 
-Tamamlanan sprint: 3/12 (%25). Hedef sürüm: v0.6.0.
+Tamamlanan sprint: 4/12 (%33,3). Hedef sürüm: v0.6.0.
 

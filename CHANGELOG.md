@@ -11,3 +11,7 @@
 ## v0.3.0
 
 - Eğitim verisine özel istatistiksel EDA ve 20 profesyonel görselleştirme.
+
+## v0.4.0
+
+- On sızıntısız müşteri davranışı özniteliği ve sklearn transformer'ı.
