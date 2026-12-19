@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telecom-churn"
+version = "0.6.0"
+description = "Leakage-safe IBM Telco Customer Churn modelling with XGBoost"
+requires-python = ">=3.11"
+dependencies = [
+  "joblib>=1.4,<2", "matplotlib>=3.9,<4", "numpy>=2.0,<3",
+  "pandas>=2.2,<3", "pyyaml>=6,<7", "scikit-learn>=1.5,<2",
+  "scipy>=1.14,<2", "seaborn>=0.13,<1", "xgboost>=2.1,<4"
+]
+
+[project.optional-dependencies]
+dev = ["jupyter>=1.1,<2", "nbclient>=0.10,<1", "nbformat>=5.10,<6", "pytest>=8,<10", "ruff>=0.8,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/telecom_churn"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

@@ -1,0 +1,17 @@
+project:
+  name: Telecom Customer Churn Prediction Using XGBoost
+  version: 0.6.0
+  random_state: 42
+paths:
+  raw_data: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+  processed_dir: data/processed
+  figures_dir: reports/figures
+  metrics_dir: reports/metrics
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+prediction:
+  medium_risk: 0.35
+  high_risk: 0.65
+
