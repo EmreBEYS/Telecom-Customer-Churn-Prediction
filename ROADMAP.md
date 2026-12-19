@@ -5,7 +5,7 @@
 - [x] 00-03 Keşifsel veri analizi
 - [x] 00-04 Feature engineering
 - [x] 00-05 Referans modeller
-- [ ] 00-06 XGBoost model geliştirme
+- [x] 00-06 XGBoost model geliştirme
 - [ ] 00-07 Hiperparametre optimizasyonu
 - [ ] 00-08 Nihai performans değerlendirmesi
 - [ ] 00-09 SHAP ve açıklanabilir yapay zekâ

@@ -19,3 +19,7 @@
 ## v0.5.0
 
 - Yedi referans model, ortak stratified CV ve kapsamlı metrikler.
+
+## v0.6.0
+
+- Dört XGBoost deneyi, kuramsal belge, model kaydetme ve tek müşteri tahmini.
