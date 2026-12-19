@@ -1,7 +1,7 @@
 # Yol Haritası
 
 - [x] 00-01 Proje kurulumu ve veri seti
-- [ ] 00-02 Veri temizleme ve ön işleme
+- [x] 00-02 Veri temizleme ve ön işleme
 - [ ] 00-03 Keşifsel veri analizi
 - [ ] 00-04 Feature engineering
 - [ ] 00-05 Referans modeller
