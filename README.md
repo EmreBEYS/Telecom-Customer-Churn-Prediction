@@ -25,3 +25,7 @@ Akış: şema doğrulama → stratified bölme → fold-içi ön işleme → ist
 
 Sprint 00-01–00-06 tamamlandı: 6/12 (%50). Sonraki çalışma Sprint 00-07 hiperparametre optimizasyonudur.
 
+## Doğrulanmış sonuçlar
+
+Doğrulama Average Precision lideri Gradient Boosting (`0.6406`); XGBoost deneyleri lideri yapılandırılmış/genişletilmiş modeldir (`0.6171`). Seçilen XGBoost modelinin eğitim/doğrulama Average Precision farkı `0.3320` olduğundan belirgin overfitting vardır ve Sprint 00-07 optimizasyonu gereklidir. Ayrıntılı tablo ve kalite kapıları [final doğrulama raporundadır](docs/FINAL_REPORT_00_06.md).
+
