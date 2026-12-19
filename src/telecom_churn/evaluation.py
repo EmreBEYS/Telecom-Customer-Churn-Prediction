@@ -4,8 +4,15 @@ from __future__ import annotations
 
 import numpy as np
 from sklearn.metrics import (
-    accuracy_score, average_precision_score, balanced_accuracy_score, confusion_matrix,
-    f1_score, log_loss, precision_score, recall_score, roc_auc_score,
+    accuracy_score,
+    average_precision_score,
+    balanced_accuracy_score,
+    confusion_matrix,
+    f1_score,
+    log_loss,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
 
 
@@ -23,6 +30,8 @@ def classification_metrics(y_true, probability, threshold: float = 0.5) -> dict[
         "average_precision": average_precision_score(y_true, probability),
         "log_loss": log_loss(y_true, probability, labels=[0, 1]),
         "specificity": tn / (tn + fp) if tn + fp else 0.0,
-        "tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp),
+        "tn": int(tn),
+        "fp": int(fp),
+        "fn": int(fn),
+        "tp": int(tp),
     }
-

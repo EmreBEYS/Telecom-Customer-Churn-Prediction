@@ -10,7 +10,15 @@ def test_seven_baselines_are_defined():
 
 def test_metric_probability_bounds():
     metrics = classification_metrics([0, 0, 1, 1], [0.1, 0.2, 0.8, 0.9])
-    for key in ["accuracy", "precision", "recall", "f1", "roc_auc", "average_precision", "specificity"]:
+    for key in [
+        "accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "roc_auc",
+        "average_precision",
+        "specificity",
+    ]:
         assert 0 <= metrics[key] <= 1
 
 
@@ -32,4 +40,3 @@ def test_threshold_changes_recall():
 
 def test_log_loss_is_finite():
     assert np.isfinite(classification_metrics([0, 1], [0.25, 0.75])["log_loss"])
-

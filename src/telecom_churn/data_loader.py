@@ -17,7 +17,9 @@ def default_data_path() -> Path:
 def load_data(path: Path | str | None = None) -> pd.DataFrame:
     source = Path(path) if path else default_data_path()
     if not source.exists():
-        raise FileNotFoundError(f"Dataset bulunamadı: {source}. scripts/download_data.py çalıştırın.")
+        raise FileNotFoundError(
+            f"Dataset bulunamadı: {source}. scripts/download_data.py çalıştırın."
+        )
     return pd.read_csv(source)
 
 
@@ -39,4 +41,3 @@ def profile_data(frame: pd.DataFrame) -> dict:
         "memory_bytes": int(frame.memory_usage(deep=True).sum()),
         "churn_counts": frame["Churn"].value_counts(dropna=False).astype(int).to_dict(),
     }
-

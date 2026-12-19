@@ -19,7 +19,8 @@ def test_numeric_summary_contains_shape_statistics():
 
 
 def test_categorical_tests_omit_identifier():
-    frame = pd.DataFrame({"customerID": ["a", "b", "c", "d"], "Plan": ["A", "A", "B", "B"], "Churn": [0, 0, 1, 1]})
+    frame = pd.DataFrame(
+        {"customerID": ["a", "b", "c", "d"], "Plan": ["A", "A", "B", "B"], "Churn": [0, 0, 1, 1]}
+    )
     result = categorical_tests(frame)
     assert result["feature"].tolist() == ["Plan"]
-

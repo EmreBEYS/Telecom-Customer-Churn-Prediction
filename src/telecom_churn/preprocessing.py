@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.model_selection import train_test_split
 
 TARGET = "Churn"
 ID_COLUMN = "customerID"
@@ -62,11 +62,16 @@ def build_preprocessor(frame: pd.DataFrame, scale_numeric: bool = True) -> Colum
     return ColumnTransformer(
         transformers=[
             ("numeric", Pipeline(numeric_steps), numeric),
-            ("categorical", Pipeline([
-                ("imputer", SimpleImputer(strategy="most_frequent")),
-                ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
-            ]), categorical),
+            (
+                "categorical",
+                Pipeline(
+                    [
+                        ("imputer", SimpleImputer(strategy="most_frequent")),
+                        ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+                    ]
+                ),
+                categorical,
+            ),
         ],
         verbose_feature_names_out=False,
     )
-

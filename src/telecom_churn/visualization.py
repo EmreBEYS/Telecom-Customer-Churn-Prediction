@@ -46,7 +46,19 @@ def generate_eda_figures(frame: pd.DataFrame, output: Path) -> list[Path]:
     ]
     data = frame.copy()
     data["TenureGroup"] = pd.cut(data["tenure"], [-1, 12, 24, 36, 48, 60, float("inf")])
-    service_cols = [c for c in ["PhoneService", "OnlineSecurity", "OnlineBackup", "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies"] if c in data]
+    service_cols = [
+        c
+        for c in [
+            "PhoneService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+        ]
+        if c in data
+    ]
     data["TotalServices"] = (data[service_cols] == "Yes").sum(axis=1)
     churn_numeric = data["Churn"].replace({"No": 0, "Yes": 1})
     paths = []
@@ -57,15 +69,23 @@ def generate_eda_figures(frame: pd.DataFrame, output: Path) -> list[Path]:
         elif kind == "box":
             sns.boxplot(data=data, x="Churn", y=column, ax=ax)
         elif kind == "corr":
-            sns.heatmap(data.select_dtypes("number").corr(method="spearman"), annot=True, fmt=".2f", ax=ax)
+            sns.heatmap(
+                data.select_dtypes("number").corr(method="spearman"), annot=True, fmt=".2f", ax=ax
+            )
         elif kind == "scatter":
-            sns.scatterplot(data=data, x="tenure", y="MonthlyCharges", hue="Churn", alpha=.5, ax=ax)
+            sns.scatterplot(
+                data=data, x="tenure", y="MonthlyCharges", hue="Churn", alpha=0.5, ax=ax
+            )
         elif kind == "missing":
             data.isna().sum().sort_values().plot.barh(ax=ax)
         elif kind == "effects":
-            categorical_tests(data.assign(Churn=churn_numeric)).set_index("feature")["cramers_v"].plot.barh(ax=ax)
+            categorical_tests(data.assign(Churn=churn_numeric)).set_index("feature")[
+                "cramers_v"
+            ].plot.barh(ax=ax)
         elif kind == "rate":
-            data.assign(_churn=churn_numeric).groupby(column, observed=False)["_churn"].mean().plot.bar(ax=ax)
+            data.assign(_churn=churn_numeric).groupby(column, observed=False)[
+                "_churn"
+            ].mean().plot.bar(ax=ax)
             ax.yaxis.set_major_formatter(lambda value, _: f"%{value * 100:.0f}")
         else:
             sns.countplot(data=data, x=column, hue="Churn", ax=ax)
@@ -75,4 +95,3 @@ def generate_eda_figures(frame: pd.DataFrame, output: Path) -> list[Path]:
         _save(fig, target)
         paths.append(target)
     return paths
-

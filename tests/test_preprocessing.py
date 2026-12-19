@@ -5,15 +5,17 @@ from telecom_churn.preprocessing import build_preprocessor, clean_data, feature_
 
 
 def frame(n=100):
-    return pd.DataFrame({
-        "customerID": [f"C{i}" for i in range(n)],
-        "tenure": np.arange(n),
-        "MonthlyCharges": np.linspace(20, 100, n),
-        "TotalCharges": [" " if i == 0 else str(i * 20) for i in range(n)],
-        "Contract": ["Month-to-month", "One year"] * (n // 2),
-        "Churn": ["No", "Yes"] * (n // 2),
-        "SeniorCitizen": [0, 1] * (n // 2),
-    })
+    return pd.DataFrame(
+        {
+            "customerID": [f"C{i}" for i in range(n)],
+            "tenure": np.arange(n),
+            "MonthlyCharges": np.linspace(20, 100, n),
+            "TotalCharges": [" " if i == 0 else str(i * 20) for i in range(n)],
+            "Contract": ["Month-to-month", "One year"] * (n // 2),
+            "Churn": ["No", "Yes"] * (n // 2),
+            "SeniorCitizen": [0, 1] * (n // 2),
+        }
+    )
 
 
 def test_total_charges_coerced_to_numeric():
@@ -52,4 +54,3 @@ def test_unknown_category_is_accepted():
     altered = x.iloc[[80]].copy()
     altered["Contract"] = "Unknown contract"
     assert processor.transform(altered).shape[0] == 1
-

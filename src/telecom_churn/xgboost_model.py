@@ -25,13 +25,19 @@ def model_parameters() -> dict:
         return yaml.safe_load(stream)["xgboost"]
 
 
-def make_pipeline(x_train: pd.DataFrame, *, extended: bool, weighted: bool, y_train=None, default: bool = False) -> Pipeline:
+def make_pipeline(
+    x_train: pd.DataFrame, *, extended: bool, weighted: bool, y_train=None, default: bool = False
+) -> Pipeline:
     prepared = TelecomFeatureEngineer().fit_transform(x_train) if extended else x_train
     steps = []
     if extended:
         steps.append(("features", TelecomFeatureEngineer()))
     steps.append(("preprocessor", build_preprocessor(prepared, scale_numeric=False)))
-    parameters = {"random_state": 42, "tree_method": "hist", "n_jobs": 4, "eval_metric": "logloss"} if default else model_parameters()
+    parameters = (
+        {"random_state": 42, "tree_method": "hist", "n_jobs": 4, "eval_metric": "logloss"}
+        if default
+        else model_parameters()
+    )
     if weighted:
         counts = pd.Series(y_train).value_counts()
         parameters["scale_pos_weight"] = float(counts[0] / counts[1])
@@ -49,20 +55,27 @@ def run_experiments(x_train, y_train, x_validation, y_validation, output: Path) 
     rows, fitted = [], {}
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     for name, extended, weighted, default in definitions:
-        pipeline = make_pipeline(x_train, extended=extended, weighted=weighted, y_train=y_train, default=default)
+        pipeline = make_pipeline(
+            x_train, extended=extended, weighted=weighted, y_train=y_train, default=default
+        )
         started = perf_counter()
-        cv_result = cross_validate(pipeline, x_train, y_train, cv=cv, scoring="average_precision", n_jobs=1)
+        cv_result = cross_validate(
+            pipeline, x_train, y_train, cv=cv, scoring="average_precision", n_jobs=1
+        )
         pipeline.fit(x_train, y_train)
         training_seconds = perf_counter() - started
         predict_started = perf_counter()
         probability = pipeline.predict_proba(x_validation)[:, 1]
         metrics = classification_metrics(y_validation, probability)
-        metrics.update({
-            "experiment": name, "training_seconds": training_seconds,
-            "prediction_seconds": perf_counter() - predict_started,
-            "cv_average_precision_mean": float(cv_result["test_score"].mean()),
-            "cv_average_precision_std": float(cv_result["test_score"].std()),
-        })
+        metrics.update(
+            {
+                "experiment": name,
+                "training_seconds": training_seconds,
+                "prediction_seconds": perf_counter() - predict_started,
+                "cv_average_precision_mean": float(cv_result["test_score"].mean()),
+                "cv_average_precision_std": float(cv_result["test_score"].std()),
+            }
+        )
         rows.append(metrics)
         fitted[name] = pipeline
     result = pd.DataFrame(rows).sort_values("average_precision", ascending=False)
@@ -74,12 +87,23 @@ def run_experiments(x_train, y_train, x_validation, y_validation, output: Path) 
     best.named_steps["model"].save_model(output / "xgboost_model.json")
     preprocessor = best.named_steps["preprocessor"]
     features = preprocessor.get_feature_names_out().tolist()
-    (output / "feature_names.json").write_text(json.dumps(features, ensure_ascii=False, indent=2), encoding="utf-8")
-    metadata = {"model_version": "0.6.0", "selected_experiment": best_name, "threshold": 0.5, "test_set_used": False}
-    (output / "model_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output / "feature_names.json").write_text(
+        json.dumps(features, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    metadata = {
+        "model_version": "0.6.0",
+        "selected_experiment": best_name,
+        "threshold": 0.5,
+        "test_set_used": False,
+    }
+    (output / "model_metadata.json").write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     metrics_dir = output.parent / "reports" / "metrics"
     result.to_csv(metrics_dir / "xgboost_metrics.csv", index=False)
-    (metrics_dir / "xgboost_metrics.json").write_text(json.dumps(result.to_dict("records"), indent=2), encoding="utf-8")
+    (metrics_dir / "xgboost_metrics.json").write_text(
+        json.dumps(result.to_dict("records"), indent=2), encoding="utf-8"
+    )
     return result
 
 
@@ -97,5 +121,9 @@ def manual_boosting_example(labels=(0, 0, 0, 0, 1, 1, 1, 1), reg_lambda: float =
         + gradient[right].sum() ** 2 / (hessian[right].sum() + reg_lambda)
         - gradient.sum() ** 2 / (hessian.sum() + reg_lambda)
     )
-    return {"gradient": gradient, "hessian": hessian, "weights": (weight_left, weight_right), "gain": float(gain)}
-
+    return {
+        "gradient": gradient,
+        "hessian": hessian,
+        "weights": (weight_left, weight_right),
+        "gain": float(gain),
+    }

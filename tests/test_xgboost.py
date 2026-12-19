@@ -47,4 +47,3 @@ def test_serialized_model_predictions_are_identical(tmp_path):
     joblib.dump(model, path)
     after = joblib.load(path).predict_proba([[3]])
     assert np.array_equal(before, after)
-

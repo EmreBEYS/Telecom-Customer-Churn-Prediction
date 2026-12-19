@@ -7,7 +7,14 @@ from telecom_churn.data_validation import EXPECTED_COLUMNS, assert_valid, valida
 
 def sample_frame() -> pd.DataFrame:
     row = {column: "No" for column in EXPECTED_COLUMNS}
-    row.update(customerID="0001-AA", SeniorCitizen=0, tenure=1, MonthlyCharges=20.0, TotalCharges="20", Churn="No")
+    row.update(
+        customerID="0001-AA",
+        SeniorCitizen=0,
+        tenure=1,
+        MonthlyCharges=20.0,
+        TotalCharges="20",
+        Churn="No",
+    )
     return pd.DataFrame([row])
 
 
@@ -39,4 +46,3 @@ def test_profile_reports_shape_and_target():
     profile = profile_data(sample_frame())
     assert profile["rows"] == 1 and profile["columns"] == 21
     assert profile["churn_counts"] == {"No": 1}
-
