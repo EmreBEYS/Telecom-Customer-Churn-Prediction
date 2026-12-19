@@ -4,7 +4,7 @@
 - [x] 00-02 Veri temizleme ve ön işleme
 - [x] 00-03 Keşifsel veri analizi
 - [x] 00-04 Feature engineering
-- [ ] 00-05 Referans modeller
+- [x] 00-05 Referans modeller
 - [ ] 00-06 XGBoost model geliştirme
 - [ ] 00-07 Hiperparametre optimizasyonu
 - [ ] 00-08 Nihai performans değerlendirmesi
