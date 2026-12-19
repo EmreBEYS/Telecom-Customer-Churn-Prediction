@@ -3,3 +3,7 @@
 ## v0.1.0
 
 - Proje iskeleti, yapılandırma, veri edinme ve şema doğrulama.
+
+## v0.2.0
+
+- Veri sızıntısını önleyen %70/%15/%15 bölme ve ön işleme pipeline'ları.
