@@ -7,3 +7,7 @@
 ## v0.2.0
 
 - Veri sızıntısını önleyen %70/%15/%15 bölme ve ön işleme pipeline'ları.
+
+## v0.3.0
+
+- Eğitim verisine özel istatistiksel EDA ve 20 profesyonel görselleştirme.
