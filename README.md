@@ -17,3 +17,11 @@ python -m ruff check .
 
 Ham veri ve üretilen büyük modeller Git'e eklenmez. Tüm bölmeler `random_state=42` ve stratification kullanır; nihai test kümesi Sprint 00-06'da kullanılmaz.
 
+## Mimari ve modeller
+
+Akış: şema doğrulama → stratified bölme → fold-içi ön işleme → isteğe bağlı alan öznitelikleri → referans/XGBoost model → doğrulama. Yedi referans model ve dört XGBoost deneyi aynı veri bölümlerini kullanır. Ana seçim metriği Average Precision'dır. XGBoost ikinci derece gradyan bilgisi ve düzenlileştirilmiş ağaç boosting kullanır; ayrıntılar [kuram belgesindedir](docs/XGBOOST_THEORY.md).
+
+## İlerleme
+
+Sprint 00-01–00-06 tamamlandı: 6/12 (%50). Sonraki çalışma Sprint 00-07 hiperparametre optimizasyonudur.
+
