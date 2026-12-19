@@ -71,8 +71,10 @@ def train_baselines(x_train, y_train, x_validation, y_validation, output: Path) 
         rows.append(metrics)
         joblib.dump(pipeline, output / f"{name}.joblib")
     result = pd.DataFrame(rows).sort_values("average_precision", ascending=False)
-    result.to_csv(output.parent / "reports" / "metrics" / "baseline_metrics.csv", index=False)
-    (output.parent / "reports" / "metrics" / "baseline_metrics.json").write_text(
+    metrics_dir = output.parent / "reports" / "metrics"
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+    result.to_csv(metrics_dir / "baseline_metrics.csv", index=False)
+    (metrics_dir / "baseline_metrics.json").write_text(
         json.dumps(result.to_dict(orient="records"), indent=2), encoding="utf-8"
     )
     return result

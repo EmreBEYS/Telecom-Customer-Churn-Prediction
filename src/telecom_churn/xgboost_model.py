@@ -100,6 +100,7 @@ def run_experiments(x_train, y_train, x_validation, y_validation, output: Path) 
         json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     metrics_dir = output.parent / "reports" / "metrics"
+    metrics_dir.mkdir(parents=True, exist_ok=True)
     result.to_csv(metrics_dir / "xgboost_metrics.csv", index=False)
     (metrics_dir / "xgboost_metrics.json").write_text(
         json.dumps(result.to_dict("records"), indent=2), encoding="utf-8"
