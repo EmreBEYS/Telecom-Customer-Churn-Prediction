@@ -1,0 +1,16 @@
+xgboost:
+  objective: binary:logistic
+  eval_metric: logloss
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 1
+  gamma: 0
+  reg_alpha: 0
+  reg_lambda: 1
+  random_state: 42
+  tree_method: hist
+  n_jobs: 4
+
