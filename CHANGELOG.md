@@ -15,3 +15,7 @@
 ## v0.4.0
 
 - On sızıntısız müşteri davranışı özniteliği ve sklearn transformer'ı.
+
+## v0.5.0
+
+- Yedi referans model, ortak stratified CV ve kapsamlı metrikler.
