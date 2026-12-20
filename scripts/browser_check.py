@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         assert not p.locator("[data-testid=stException],[data-testid=stAlertContainer]").count(), (
             p.locator("body").inner_text()[-500:]
         )
-        if i in [0, 6]:
+        if i != 1:
             p.screenshot(path=str(out / f"page{i}.png"), full_page=True)
     for w, h in [(1920, 1080), (1366, 768), (390, 844)]:
         p.set_viewport_size({"width": w, "height": h})

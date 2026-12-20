@@ -21,7 +21,7 @@ pages = [
 ]
 st.sidebar.title("Telecom Churn Analytics")
 page = st.sidebar.radio("Analiz menüsü", pages)
-st.sidebar.caption("İnönü Üniversitesi · v0.10.0")
+st.sidebar.caption("İnönü Üniversitesi · v1.0.0-rc1")
 st.caption("XGBoost Destekli Müşteri Kaybı Tahmin ve Analiz Sistemi")
 st.title(page)
 i = pages.index(page)

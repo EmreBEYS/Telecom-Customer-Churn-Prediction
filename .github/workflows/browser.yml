@@ -1,0 +1,29 @@
+name: Dashboard
+on:
+  push:
+    branches: [sprint/00-12-final-release]
+    paths: [app.py, 'dashboard/**', scripts/browser_check.py, .github/workflows/browser.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . playwright
+      - run: python -m playwright install chromium --only-shell
+      - run: python scripts/download_data.py
+      - run: python main.py --stage evaluate
+      - run: |
+          streamlit run app.py --server.port 8527 --server.address 127.0.0.1 &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8527/_stcore/health
+          python scripts/browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-screenshots
+          path: docs/screenshots/*.png
