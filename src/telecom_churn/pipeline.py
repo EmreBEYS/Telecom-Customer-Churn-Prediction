@@ -50,6 +50,10 @@ def run_stage(stage: str) -> None:
         from .optimization import optimize
 
         return optimize(splits)
+    if stage == "evaluate":
+        from .final_evaluation import evaluate
+
+        return evaluate(splits)
     if stage == "all":
         for item in ["eda", "features", "baseline", "xgboost"]:
             run_stage(item)

@@ -8,6 +8,8 @@ __pycache__/
 .coverage
 htmlcov/
 models/*.db*
+models/scores.csv
+!models/final_model_metadata.json
 *.log
 data/raw/*.csv
 models/*.joblib
