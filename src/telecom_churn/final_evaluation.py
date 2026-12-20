@@ -1,17 +1,19 @@
 import json
 import pickle
 from time import perf_counter
+
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn import metrics as sm
 from sklearn.pipeline import make_pipeline
-from .optimization import M, D, candidate
+
 from .baseline_models import estimators
-from .preprocessing import build_preprocessor
-from .threshold_analysis import sweep
 from .calibration import reliability
 from .evaluation import classification_metrics
+from .optimization import D, M, candidate
+from .preprocessing import build_preprocessor
+from .threshold_analysis import sweep
 
 
 def evaluate(s):
@@ -26,10 +28,12 @@ def evaluate(s):
         a = x.drop(columns=remove)
         model = candidate(a, params, extended=False).fit(a, y)
         ab.append(
-            dict(
-                removed=",".join(remove) or "original",
-                ap=sm.average_precision_score(z, model.predict_proba(v.drop(columns=remove))[:, 1]),
-            )
+            {
+                "removed": ",".join(remove) or "original",
+                "ap": sm.average_precision_score(
+                    z, model.predict_proba(v.drop(columns=remove))[:, 1]
+                ),
+            }
         )
     models = {
         k: make_pipeline(
@@ -49,26 +53,26 @@ def evaluate(s):
         m.fit(x, y)
         elapsed = perf_counter() - start
         p = m.predict_proba(v)[:, 1]
-        info[k] = dict(
-            train_seconds=elapsed,
-            bytes=len(pickle.dumps(m)),
-            train_ap=sm.average_precision_score(y, m.predict_proba(x)[:, 1]),
-            validation_ap=sm.average_precision_score(z, p),
-        )
-    ab.append(dict(removed="extended", ap=info["optimized"]["validation_ap"]))
+        info[k] = {
+            "train_seconds": elapsed,
+            "bytes": len(pickle.dumps(m)),
+            "train_ap": sm.average_precision_score(y, m.predict_proba(x)[:, 1]),
+            "validation_ap": sm.average_precision_score(z, p),
+        }
+    ab.append({"removed": "extended", "ap": info["optimized"]["validation_ap"]})
     pd.DataFrame(ab).to_csv(M / "ablation.csv", index=False)
     reliability(z, p).to_csv(M / "calibration.csv", index=False)
     table = sweep(z, p)
     table.to_csv(M / "threshold_results.csv", index=False)
     threshold = float(table.loc[table.f2.idxmax(), "threshold"])
-    metadata = dict(
-        version="0.8.0",
-        model="optimized",
-        threshold=threshold,
-        params=params,
-        calibration="none",
-        seed=42,
-    )
+    metadata = {
+        "version": "0.8.0",
+        "model": "optimized",
+        "threshold": threshold,
+        "params": params,
+        "calibration": "none",
+        "seed": 42,
+    }
     (D / "final_model_metadata.json").write_text(json.dumps(metadata, indent=2))
     joblib.dump(models["optimized"], D / "final_pipeline.joblib")
     rows = []
@@ -99,7 +103,7 @@ def evaluate(s):
     for name in ["final_metrics", "model_comparison"]:
         result.to_csv(M / (name + ".csv"), index=False)
     (M / "final_metrics.json").write_text(
-        json.dumps(dict(metadata=metadata, results=rows), indent=2)
+        json.dumps({"metadata": metadata, "results": rows}, indent=2)
     )
     diagnostics(s)
 
@@ -114,11 +118,11 @@ def diagnostics(s):
     for _ in range(1000):
         i = rng.integers(len(y), size=len(y))
         samples.append(
-            dict(
-                ap=sm.average_precision_score(y[i], p[i]),
-                auc=sm.roc_auc_score(y[i], p[i]),
-                recall=sm.recall_score(y[i], p[i] >= t),
-            )
+            {
+                "ap": sm.average_precision_score(y[i], p[i]),
+                "auc": sm.roc_auc_score(y[i], p[i]),
+                "recall": sm.recall_score(y[i], p[i] >= t),
+            }
         )
     pd.DataFrame(samples).quantile([0.025, 0.975]).to_csv(M / "confidence_intervals.csv")
     frame = s.x_test.assign(
@@ -139,15 +143,15 @@ def diagnostics(s):
         for group, g in frame.groupby(col, observed=True):
             tn, fp, fn, tp = sm.confusion_matrix(g.truth, g.pred, labels=[0, 1]).ravel()
             segments.append(
-                dict(
-                    field=col,
-                    group=str(group),
-                    n=len(g),
-                    tn=tn,
-                    fp=fp,
-                    fn=fn,
-                    tp=tp,
-                    recall=tp / max(1, tp + fn),
-                )
+                {
+                    "field": col,
+                    "group": str(group),
+                    "n": len(g),
+                    "tn": tn,
+                    "fp": fp,
+                    "fn": fn,
+                    "tp": tp,
+                    "recall": tp / max(1, tp + fn),
+                }
             )
     pd.DataFrame(segments).to_csv(M / "segments.csv", index=False)

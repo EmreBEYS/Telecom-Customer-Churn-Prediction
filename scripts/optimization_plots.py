@@ -1,6 +1,7 @@
-import pandas as pd
 import matplotlib.pyplot as plt
-from telecom_churn.optimization import M, ROOT
+import pandas as pd
+
+from telecom_churn.optimization import ROOT, M
 
 t = pd.read_csv(M / "optuna_trials.csv")
 r = pd.read_csv(M / "optimization_results.csv").set_index("model")

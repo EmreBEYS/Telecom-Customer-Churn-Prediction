@@ -1,13 +1,15 @@
 import json
-import joblib
-import optuna
-import yaml
-import numpy as np
-import pandas as pd
-from scipy.stats import randint, uniform
-from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV, cross_val_score
-from sklearn.metrics import average_precision_score
 from time import perf_counter
+
+import joblib
+import numpy as np
+import optuna
+import pandas as pd
+import yaml
+from scipy.stats import randint, uniform
+from sklearn.metrics import average_precision_score
+from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold, cross_val_score
+
 from .config import ROOT
 from .evaluation import classification_metrics
 from .xgboost_model import make_pipeline
@@ -72,7 +74,7 @@ def optimize(s):
     study = optuna.create_study(
         direction="maximize",
         study_name="extended42",
-        storage="sqlite:///" + (D / "study.db").as_posix(),
+        storage="sqlite:///" + (D / "study.db").as_posix().replace("{", "{{").replace("}", "}}"),
         load_if_exists=True,
         sampler=optuna.samplers.TPESampler(seed=42),
         pruner=optuna.pruners.MedianPruner(n_warmup_steps=1),

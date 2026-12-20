@@ -1,8 +1,10 @@
 import argparse
 import json
 from pathlib import Path
+
 import pandas as pd
-from telecom_churn.prediction import predict_customer, batch
+
+from telecom_churn.prediction import batch, predict_customer
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--input", type=Path, required=True)

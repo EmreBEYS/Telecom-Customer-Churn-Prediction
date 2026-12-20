@@ -1,8 +1,9 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-from sklearn.metrics import roc_curve, precision_recall_curve
-from telecom_churn.optimization import D, M, ROOT
+from sklearn.metrics import precision_recall_curve, roc_curve
+
+from telecom_churn.optimization import ROOT, D, M
 
 r = pd.read_csv(M / "final_metrics.csv").set_index("model")
 s = pd.read_csv(D / "scores.csv")

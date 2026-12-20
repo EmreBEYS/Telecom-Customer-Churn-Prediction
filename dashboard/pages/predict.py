@@ -1,9 +1,10 @@
-import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
-from dashboard.utils.data import resource, ROOT
+import streamlit as st
+
 from dashboard.components.charts import chart
-from telecom_churn.prediction import FIELDS, OPTIONS, validate, batch
+from dashboard.utils.data import ROOT, resource
+from telecom_churn.prediction import FIELDS, OPTIONS, batch, validate
 
 
 def show(multi):
@@ -29,9 +30,27 @@ def show(multi):
             for k in FIELDS:
                 st.session_state.pop(k, None)
     row = examples.iloc[st.session_state.get("example", 0)].to_dict()
-    labels = "Cinsiyet|65 yaş ve üzeri|Eş|Bakmakla yükümlü olduğu kişi|Abonelik (ay)|Telefon|Çoklu hat|İnternet|Çevrimiçi güvenlik|Yedekleme|Cihaz koruma|Teknik destek|TV|Film|Sözleşme|Kağıtsız fatura|Ödeme|Aylık ücret|Toplam ücret".split(
-        "|"
-    )
+    labels = [
+        "Cinsiyet",
+        "65 yaş ve üzeri",
+        "Eş",
+        "Bakmakla yükümlü olduğu kişi",
+        "Abonelik (ay)",
+        "Telefon",
+        "Çoklu hat",
+        "İnternet",
+        "Çevrimiçi güvenlik",
+        "Yedekleme",
+        "Cihaz koruma",
+        "Teknik destek",
+        "TV",
+        "Film",
+        "Sözleşme",
+        "Kağıtsız fatura",
+        "Ödeme",
+        "Aylık ücret",
+        "Toplam ücret",
+    ]
     cols = st.columns(3)
     for i, k in enumerate(FIELDS[1:]):
         c = cols[i % 3]
@@ -50,9 +69,10 @@ def show(multi):
         else:
             row[k] = c.number_input(labels[i], min_value=0.0, value=float(row[k]), key=k)
     if st.button("Tahmin Et", type="primary"):
-        from telecom_churn.explainability import contributions
-        import shap
         import matplotlib.pyplot as plt
+        import shap
+
+        from telecom_churn.explainability import contributions
 
         x = validate(pd.DataFrame([row]))
         result = batch(x, resource())
