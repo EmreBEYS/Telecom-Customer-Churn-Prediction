@@ -1,0 +1,12 @@
+n_iter: 40
+trials: 50
+bounds:
+  n_estimators: [100, 1000]
+  max_depth: [2, 10]
+  learning_rate: [0.01, 0.30]
+  subsample: [0.60, 1.00]
+  colsample_bytree: [0.60, 1.00]
+  min_child_weight: [1, 15]
+  gamma: [0, 5.0]
+  reg_alpha: [0, 10.0]
+  reg_lambda: [0.1, 20.0]
