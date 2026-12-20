@@ -1,0 +1,18 @@
+{
+  "version": "0.8.0",
+  "model": "optimized",
+  "threshold": 0.1,
+  "params": {
+    "colsample_bytree": 0.7465875138331439,
+    "gamma": 3.720852615282811,
+    "learning_rate": 0.21907257803311747,
+    "max_depth": 2,
+    "min_child_weight": 12,
+    "n_estimators": 982,
+    "reg_alpha": 6.3633261818589535,
+    "reg_lambda": 5.084190190251124,
+    "subsample": 0.8359483390242175
+  },
+  "calibration": "none",
+  "seed": 42
+}
