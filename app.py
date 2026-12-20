@@ -1,8 +1,9 @@
-import streamlit as st
 import plotly.express as px
-from dashboard.utils.data import ROOT, data, table
+import streamlit as st
+
 from dashboard.components.charts import chart, counts
 from dashboard.pages.predict import show
+from dashboard.utils.data import ROOT, data, table
 from telecom_churn.feature_engineering import TelecomFeatureEngineer
 
 st.set_page_config(page_title="Telecom Churn Analytics", layout="wide")

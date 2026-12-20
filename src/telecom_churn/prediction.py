@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
+
 from .config import ROOT
 from .data_validation import EXPECTED_COLUMNS
 

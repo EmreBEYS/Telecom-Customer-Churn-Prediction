@@ -1,5 +1,6 @@
-from playwright.sync_api import sync_playwright
 from pathlib import Path
+
+from playwright.sync_api import sync_playwright
 
 out = Path("docs/screenshots")
 out.mkdir(exist_ok=True, parents=True)
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
         if i in [0, 6]:
             p.screenshot(path=str(out / f"page{i}.png"), full_page=True)
     for w, h in [(1920, 1080), (1366, 768), (390, 844)]:
-        p.set_viewport_size(dict(width=w, height=h))
+        p.set_viewport_size({"width": w, "height": h})
         p.wait_for_timeout(500)
         assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
     b.close()

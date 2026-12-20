@@ -1,5 +1,6 @@
 import numpy as np
-from telecom_churn.optimization import CV, CFG
+
+from telecom_churn.optimization import CFG, CV
 from telecom_churn.xgboost_model import FoldWeightedXGB
 
 

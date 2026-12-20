@@ -1,5 +1,5 @@
-from telecom_churn.threshold_analysis import sweep
 from telecom_churn.calibration import reliability
+from telecom_churn.threshold_analysis import sweep
 
 
 def test_threshold_grid():

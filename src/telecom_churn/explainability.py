@@ -1,11 +1,13 @@
 import json
+
 import joblib
-import shap
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import shap
 from sklearn.inspection import permutation_importance
-from .optimization import M, D, ROOT
+
+from .optimization import ROOT, D, M
 
 
 def contributions(model, x):
@@ -66,13 +68,13 @@ def explain(s):
         save(name)
         v = pd.Series(local.values, index=local.feature_names)
         rows.append(
-            dict(
-                case=name,
-                truth=y[i],
-                pred=int(p[i] >= t),
-                probability=p[i],
-                increase=v.idxmax(),
-                decrease=v.idxmin(),
-            )
+            {
+                "case": name,
+                "truth": y[i],
+                "pred": int(p[i] >= t),
+                "probability": p[i],
+                "increase": v.idxmax(),
+                "decrease": v.idxmin(),
+            }
         )
     pd.DataFrame(rows).to_csv(M / "local.csv", index=False)
