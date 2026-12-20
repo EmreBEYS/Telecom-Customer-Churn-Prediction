@@ -1,5 +1,6 @@
 {
   "version": "0.8.0",
+  "application_version": "1.0.0rc1",
   "model": "optimized",
   "threshold": 0.1,
   "params": {
