@@ -15,6 +15,7 @@ parser.add_argument(
         "xgboost",
         "optimize",
         "evaluate",
+        "explain",
         "all",
     ],
     required=True,

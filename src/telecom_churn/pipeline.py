@@ -54,8 +54,12 @@ def run_stage(stage: str) -> None:
         from .final_evaluation import evaluate
 
         return evaluate(splits)
+    if stage == "explain":
+        from .explainability import explain
+
+        return explain(splits)
     if stage == "all":
-        for item in ["eda", "features", "baseline", "xgboost"]:
+        for item in ["eda", "features", "baseline", "xgboost", "optimize", "evaluate", "explain"]:
             run_stage(item)
         return
     raise ValueError(f"Bilinmeyen stage: {stage}")
