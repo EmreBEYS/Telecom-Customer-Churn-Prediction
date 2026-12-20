@@ -1,0 +1,6 @@
+case,truth,pred,probability,increase,decrease
+high,1,1,0.91451955,tenure,SeniorCitizen_No
+low,0,0,0.013253886,ChargesPerService,IsMonthToMonth
+boundary,1,1,0.10006505,IsMonthToMonth,InternetService_Fiber optic
+fp,0,1,0.8401544,tenure,MultipleLines_No
+fn,1,0,0.020886878,MultipleLines_No,IsMonthToMonth
