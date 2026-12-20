@@ -108,8 +108,27 @@ try:
         selected = st.multiselect("Modeller", r.model.unique())
         st.dataframe((r[r.model.isin(selected)] if selected else r).sort_values(k, ascending=False))
         st.image(str(ROOT / "reports/figures/evaluation/comparison.png"))
+        st.image(str(ROOT / "reports/figures/evaluation/matrices.png"))
         st.dataframe(table("optimization_results"))
     elif i == 5:
+        st.subheader("Öğrenme eğrisi")
+        st.line_chart(table("learning").set_index("n"))
+        st.caption("Yatay eksen katlama başına eğitim kaydı, dikey eksen ortalama kesinliktir.")
+        st.subheader("Optimize modelin ilk ağacı")
+        st.code(
+            """Ham skor → türevler → ayrım kazancı → yaprak katkısı → yeni skor
+
+Aylık sözleşme göstergesi < 1
+├─ Evet → Ortalama aylık harcama < 103,24
+│         ├─ Evet → −0,2351
+│         └─ Hayır → −0,0704
+└─ Hayır → Çevrimiçi güvenlik yok göstergesi < 1
+          ├─ Evet → −0,0037
+          └─ Hayır → +0,2747""",
+            language=None,
+        )
+        st.caption("Yaprak değerleri ham skora eklenir. Seçilen model 982 ağaç kullanır.")
+        st.bar_chart(table("shap_importance").head(10).set_index("feature")["shap"])
         doc("XGBOOST_THEORY")
         st.image(str(ROOT / "reports/figures/optimization/search.png"))
         st.dataframe(table("optuna_trials"))

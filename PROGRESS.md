@@ -1,4 +1,4 @@
 # İlerleme
 
-Tamamlanan sprint: 6/12 (%50). Hedef sürüm: v0.6.0.
+11/12 sprint (%91,7) tamamlandı. 00-12 akademik teslimleri 1.0.0rc1 dalındadır. Nihai etiket ve GitHub Release yayımlanmadı.
 
