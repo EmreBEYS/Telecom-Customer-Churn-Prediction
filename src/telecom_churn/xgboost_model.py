@@ -20,6 +20,13 @@ from .feature_engineering import TelecomFeatureEngineer
 from .preprocessing import build_preprocessor
 
 
+class FoldWeightedXGB(XGBClassifier):
+    def fit(self, X, y, **kwargs):
+        counts = np.bincount(y)
+        self.set_params(scale_pos_weight=float(counts[0] / counts[1]))
+        return super().fit(X, y, **kwargs)
+
+
 def model_parameters() -> dict:
     with (ROOT / "configs" / "models.yaml").open(encoding="utf-8") as stream:
         return yaml.safe_load(stream)["xgboost"]
@@ -38,10 +45,8 @@ def make_pipeline(
         if default
         else model_parameters()
     )
-    if weighted:
-        counts = pd.Series(y_train).value_counts()
-        parameters["scale_pos_weight"] = float(counts[0] / counts[1])
-    steps.append(("model", XGBClassifier(**parameters)))
+    classifier = FoldWeightedXGB if weighted else XGBClassifier
+    steps.append(("model", classifier(**parameters)))
     return Pipeline(steps)
 
 

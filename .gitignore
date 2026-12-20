@@ -5,6 +5,10 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 .env
+.coverage
+htmlcov/
+models/*.db*
+*.log
 data/raw/*.csv
 models/*.joblib
 models/*.json

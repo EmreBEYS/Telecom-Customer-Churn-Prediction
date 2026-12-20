@@ -46,6 +46,10 @@ def run_stage(stage: str) -> None:
             ROOT / "models",
         )
         return
+    if stage == "optimize":
+        from .optimization import optimize
+
+        return optimize(splits)
     if stage == "all":
         for item in ["eda", "features", "baseline", "xgboost"]:
             run_stage(item)

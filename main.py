@@ -6,7 +6,7 @@ from telecom_churn.pipeline import run_stage
 parser = argparse.ArgumentParser()
 parser.add_argument(
     "--stage",
-    choices=["validate", "preprocess", "eda", "features", "baseline", "xgboost", "all"],
+    choices=["validate", "preprocess", "eda", "features", "baseline", "xgboost", "optimize", "all"],
     required=True,
 )
 args = parser.parse_args()
