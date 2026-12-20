@@ -5,15 +5,17 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 .env
+.~lock.*#
 .coverage
 htmlcov/
 models/*.db*
 models/scores.csv
-!models/final_model_metadata.json
 *.log
 data/raw/*.csv
 models/*.joblib
 models/*.json
+!models/final_model_metadata.json
+!models/xgboost_optimized.json
 reports/figures/*.png
 reports/figures/*.svg
 

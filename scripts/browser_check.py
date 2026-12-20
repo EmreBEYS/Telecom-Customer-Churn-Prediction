@@ -14,6 +14,7 @@ with sync_playwright() as pw:
         item = radios.nth(i)
         name = item.inner_text().strip()
         print(i, name, flush=True)
+        print(f"::notice::Opening page {i} {name}", flush=True)
         item.click()
         p.locator("h1").filter(has_text=name).last.wait_for()
         p.wait_for_timeout(1500)

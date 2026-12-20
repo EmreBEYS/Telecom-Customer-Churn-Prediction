@@ -18,6 +18,7 @@ jobs:
       - run: python -m playwright install chromium --only-shell
       - run: python scripts/download_data.py
       - run: python main.py --stage evaluate
+      - run: python predict.py --input examples/sample_customers.csv --batch
       - run: |
           streamlit run app.py --server.port 8527 --server.address 127.0.0.1 &
           curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8527/_stcore/health
